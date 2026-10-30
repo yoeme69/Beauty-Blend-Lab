@@ -1,0 +1,96 @@
+---
+import { bookingConfig } from "../config/booking";
+
+const whatsappHref = `https://wa.me/18456708740?text=${encodeURIComponent("Hi Estela! I have a question before booking my custom makeup appointment.")}`;
+---
+
+<section class="appointment-section" id="appointment" aria-labelledby="appointment-title">
+  <div class="booking-intro">
+    <div>
+      <p class="section-kicker">New York &middot; By appointment</p>
+      <h2 class="appointment-title" id="appointment-title">Your next shade<br />starts here.</h2>
+      <p class="booking-description">A little time, just for you. Choose your service and explore available appointments with Estela.</p>
+    </div>
+    <div class="booking-help">
+      <p>Not sure where to start?</p>
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" data-contact="whatsapp" data-contact-placement="booking" aria-label="Ask Estela on WhatsApp (opens in a new tab)">Ask Estela <span aria-hidden="true">↗</span></a>
+      <a class="booking-call" href="tel:+18456708740">Or call (845) 670-8740</a>
+    </div>
+  </div>
+
+  <div class="booking-card" data-booking-widget data-booking-state="loading">
+    <div class="booking-card-heading">
+      <div>
+        <span class="booking-card-kicker">Beauty Blend Lab</span>
+        <h3>Book your appointment</h3>
+      </div>
+      <a class="booking-external" href={bookingConfig.url} target="_blank" rel="noopener noreferrer" data-booking-placement="direct" aria-label="Open booking in Vagaro (opens in a new tab)">Open in Vagaro <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <p class="booking-status" role="status" data-booking-status>Loading available appointments…</p>
+    <div class="booking-embed">
+      <!-- Keep Vagaro's generated embed intact. The loader replaces .vagaro. -->
+      <div id="frameTitle" class="embedded-widget-title" style="font-size: 23px; color: #333;font-family:Arial, Helvetica, sans-serif; line-height:24px; padding: 18px 10px 8px; text-align: center; -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box;">Book Now</div>
+      <div class="vagaro" style="width:250px; padding:0; border:0; margin:0 auto; text-align:center;"><style is:inline>.vagaro a {font-size:14px; color:#AAA; text-decoration:none;}</style><a href="https://www.vagaro.com/pro/">Powered by Vagaro</a>&nbsp;<a href="https://www.vagaro.com/pro/salon-software">Salon Software</a>,&nbsp;<a href="https://www.vagaro.com/pro/spa-software">Spa Software</a>&nbsp;&amp;&nbsp;<a href="https://www.vagaro.com/pro/fitness-software">Fitness Software</a><script is:inline type="text/javascript" defer src={bookingConfig.loader}></script></div>
+    </div>
+    <p class="booking-note">Prefer a separate window? <a href={bookingConfig.url} target="_blank" rel="noopener noreferrer" data-booking-placement="fallback">Continue on Vagaro <span class="sr-only">(opens in a new tab)</span><span aria-hidden="true">↗</span></a></p>
+    <noscript><style is:inline>.booking-status { display: none; }</style><p class="booking-noscript">To book without JavaScript, <a href={bookingConfig.url} target="_blank" rel="noopener noreferrer">open Beauty Blend Lab on Vagaro (opens in a new tab)</a>, or call <a href="tel:+18456708740">(845) 670-8740</a>.</p></noscript>
+  </div>
+</section>
+
+<script>
+  import "../scripts/booking";
+</script>
+
+<style>
+  .booking-intro {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    width: min(1120px, 100%);
+    margin: 0 auto 2.5rem;
+  }
+
+  .appointment-title { max-width: 44rem; line-height: 0.98; }
+  .booking-description { max-width: 33rem; margin: 1.25rem 0 0; color: var(--color-muted); font-size: 0.96rem; line-height: 1.8; }
+  .booking-help { flex: 0 0 auto; padding-bottom: 0.35rem; }
+  .booking-help p { margin: 0 0 0.35rem; font-size: 0.8rem; color: var(--color-muted); }
+  .booking-help > a { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 2.75rem; font-weight: 600; color: var(--color-berry); }
+  .booking-help .booking-call { font-size: 0.8rem; font-weight: 400; color: var(--color-muted); }
+
+  .booking-card { width: min(1120px, 100%); min-width: 0; margin: auto; border: 1px solid #dfc8c9; border-radius: 12px; background: #fff; box-shadow: 0 20px 60px #4b07150a; }
+  .booking-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 2rem; border-bottom: 1px solid #eddee0; }
+  .booking-card-kicker { font-size: 0.63rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+  .booking-card-heading h3 { margin: 0.3rem 0 0; font: 600 2rem / 1.1 "Cormorant Garamond", Georgia, serif; color: var(--color-wine); }
+  .booking-external { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 2.75rem; border: 1px solid #dfc8c9; border-radius: 999px; padding: 0.6rem 1rem; color: var(--color-berry); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+  .booking-external:hover { background: var(--color-paper); }
+  .booking-card[data-booking-state="delayed"] .booking-external { border-color: var(--color-berry); background: var(--color-berry); color: #fff; }
+  .booking-card[data-booking-state="delayed"] .booking-external:hover { background: var(--color-wine); }
+  .booking-embed { min-width: 0; padding: 0 1rem; }
+  .booking-card[data-booking-state="delayed"] .booking-embed { display: none; }
+  /* Size the host only; Vagaro owns the booking UI and iframe auto-height. */
+  .booking-embed :global(.vagaro-container),
+  .booking-embed :global(.vagaro-iframe) { width: 100% !important; max-width: 100%; min-width: 0; }
+  .booking-embed :global(iframe) { display: block; width: 100%; max-width: 100%; border: 0; }
+  .booking-embed :global(.embedded-widget-title) { height: 0; overflow: hidden; padding: 0 !important; }
+  .booking-embed :global(.vagaro-footer) { padding-block: 1rem; font-size: 0.75rem; }
+  .booking-status { margin: 0; padding: 1.25rem; color: var(--color-muted); text-align: center; font-size: 0.85rem; line-height: 1.6; }
+  .booking-status[hidden] { display: none; }
+  .booking-note { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.2rem 0.4rem; margin: 0; padding: 1rem; border-top: 1px solid #eddee0; color: var(--color-muted); font-size: 0.75rem; line-height: 1.6; }
+  .booking-note a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; color: var(--color-berry); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .booking-noscript { padding: 1rem; font-size: 0.85rem; line-height: 1.7; }
+  .booking-noscript a { text-decoration: underline; }
+  .appointment-section a:focus-visible { outline: 3px solid var(--color-berry); outline-offset: 4px; }
+
+  @media (max-width: 720px) {
+    .booking-intro { display: block; margin-bottom: 1.75rem; }
+    .booking-help { margin-top: 1.5rem; }
+    .booking-help > a { justify-content: flex-start; gap: 0.75rem; width: fit-content; }
+    .booking-card-heading { flex-wrap: wrap; padding: 1.25rem 1rem; }
+    .booking-card-heading h3 { font-size: 1.8rem; }
+    .booking-external { padding-inline: 0.8rem; }
+    .booking-embed { padding: 0; }
+    .booking-note { padding: 0.65rem 0.75rem; }
+  }
+</style>

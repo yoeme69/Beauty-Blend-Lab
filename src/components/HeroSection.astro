@@ -2,8 +2,7 @@
 import { Image } from "astro:assets";
 import lipColor from "../assets/campaign/signature-lip-color.png";
 import foundation from "../assets/campaign/foundation-shade-match.png";
-
-const whatsappHref = `https://wa.me/18456708740?text=${encodeURIComponent("Hi Estela! I'd love to find my custom makeup shade. Can we arrange a consultation?")}`;
+import { bookingConfig } from "../config/booking";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -19,8 +18,8 @@ const whatsappHref = `https://wa.me/18456708740?text=${encodeURIComponent("Hi Es
         blended in New York around your skin tone, finish and style.
       </p>
       <div class="intro-actions" data-animate>
-        <a class="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer" data-contact="whatsapp" data-contact-placement="hero" aria-label="Find my shade: chat with Estela on WhatsApp (opens in a new tab)">
-          Find my shade <span aria-hidden="true">↗</span>
+        <a class="button button-primary" href={bookingConfig.section} data-booking-placement="hero">
+          Book an appointment <span aria-hidden="true">↗</span>
         </a>
         <a class="intro-secondary" href="#services">Explore custom makeup <span aria-hidden="true">↓</span></a>
       </div>

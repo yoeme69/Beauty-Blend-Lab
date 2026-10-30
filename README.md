@@ -11,7 +11,8 @@ Production-ready static marketing website for Beauty Blend Lab by Estela Schmidt
 - Static deployment
 - Cloudflare Pages
 
-No backend, database, authentication, CMS, booking system, Supabase, or Vercel.
+No application backend, database, authentication, CMS, Supabase, or Vercel.
+Online appointment booking is handled by Vagaro's hosted widget.
 
 ## Local development
 
@@ -39,6 +40,34 @@ Git. The selected, edited assets needed by the site are included under
 `src/assets/` and `public/`.
 Google Tag Manager is pending: the user requested creating its dedicated container
 from scratch later. No unrelated container has been connected.
+
+## Online booking
+
+`src/config/booking.ts` holds the owner's official Vagaro embed script and direct
+Link widget URL. Preserve the full encrypted query string, including `+`, `/`,
+and `=` characters. Do not rebuild it with form-style URL parameter encoding.
+
+The home page embeds one widget in `BookingSection.astro`. Header, hero, service
+and footer links lead to `#appointment`; two external links open the owner's
+direct widget in a new tab. WhatsApp and phone remain available for questions.
+The floating WhatsApp control hides while the booking section is visible so it
+cannot cover calendar controls; the section has its own inline contact links.
+The loader controls iframe height and internal booking UI. Host styles keep its
+container within the page width. `booking.ts` adds an iframe title and preserves
+the site's pinch-zoom-friendly viewport when the loader injects a duplicate.
+
+If the iframe does not finish loading after 15 seconds, the empty embed is
+collapsed and the direct link becomes the primary action. A late successful
+load restores the embed. The direct link and phone also work without local JS.
+The Cloudflare CSP in `public/_headers` permits Vagaro scripts, styles, images,
+connections and frames on `https://www.vagaro.com` without broad wildcards.
+
+The loader's legacy `/beautyblendlab/services/widget` URL returned a Vagaro error
+page during verification; external buttons use the owner's encrypted Link
+widget instead. See [booking verification](docs/booking-verification.md) for the
+tested flow and the limit on local iframe verification.
+
+Official reference: [Add the Booking Widget to Your Site](https://support.vagaro.com/hc/en-us/articles/204347860-Add-the-Booking-Widget-to-Your-Site).
 
 ## Production build
 
@@ -97,4 +126,7 @@ The site includes Cloudflare Pages `_headers` and `_redirects` files in `public/
 
 ## GitHub deployment flow
 
-Create a GitHub repository, push this project to `main`, then connect that repository from Cloudflare Pages.
+The production source is [yoeme69/Beauty-Blend-Lab](https://github.com/yoeme69/Beauty-Blend-Lab).
+Push reviewed changes to `main` to trigger the connected Cloudflare Pages build.
+After deployment, verify the new booking widget and security headers at
+`https://beautyblendlab.com/`.

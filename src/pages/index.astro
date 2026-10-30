@@ -4,11 +4,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StudioSection from "../components/StudioSection.astro";
 import HeroSection from "../components/HeroSection.astro";
 import MeetEstela from "../components/MeetEstela.astro";
+import BookingSection from "../components/BookingSection.astro";
 import logoImage from "../assets/beauty-blend-lab-logo-web.png";
 import lipstickImage from "../assets/campaign/signature-lip-color.png";
 import foundationImage from "../assets/campaign/foundation-shade-match.png";
 import pigmentsImage from "../assets/estela/pigment-bottles-retouched.png";
 import { siteConfig } from "../config/site";
+import { bookingConfig } from "../config/booking";
 
 const phoneDisplay = "(845) 670-8740";
 const phoneHref = "tel:+18456708740";
@@ -22,8 +24,7 @@ const services = [
     image: lipstickImage,
     alt: "Rose lip color paired with a matching lipstick",
     imagePosition: "50% 62%",
-    action: "Find my lip color",
-    message: "Hi Estela! I'd like to create my own custom lipstick shade.",
+    action: "Book custom lipstick",
     copy:
       "A personalized lip shade built around undertone, wardrobe, finish, pigment depth, and comfort.",
     points: ["Cream, matte, sheer, or glossy", "Custom pigment balance", "Wear and pairing guidance"]
@@ -35,8 +36,7 @@ const services = [
     image: foundationImage,
     alt: "Foundation undertones being compared and blended on skin",
     imagePosition: "50% 55%",
-    action: "Find my foundation match",
-    message: "Hi Estela! I'd like a personalized foundation shade consultation.",
+    action: "Book custom foundation",
     copy:
       "A complexion blend adjusted for tone, undertone, coverage, skin feel, and everyday wear.",
     points: ["Tone and undertone match", "Light to full coverage", "Seasonal shade adjustments"]
@@ -146,10 +146,10 @@ const schema = {
       <a href="#services">Services</a>
       <a href="#studio">The Studio</a>
       <a href="#formula">Formula</a>
-      <a href="#appointment">Appointment</a>
+      <a href={bookingConfig.section}>Book an appointment</a>
     </nav>
-    <a class="header-phone" href={phoneHref} aria-label={`Call Beauty Blend Lab at ${phoneDisplay}`}>
-      {phoneDisplay}
+    <a class="header-booking" href={bookingConfig.section} data-booking-placement="header">
+      Book now <span aria-hidden="true">↗</span>
     </a>
   </header>
 
@@ -176,7 +176,7 @@ const schema = {
                   <li>{point}</li>
                 ))}
               </ul>
-              <a class="service-action" href={`https://wa.me/18456708740?text=${encodeURIComponent(service.message)}`} target="_blank" rel="noopener noreferrer" data-contact="whatsapp" data-contact-placement="service" aria-label={`${service.action}: chat with Estela on WhatsApp (opens in a new tab)`}>
+              <a class="service-action" href={bookingConfig.section} data-booking-placement={service.id}>
                 {service.action}<span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -222,23 +222,15 @@ const schema = {
       </div>
     </section>
 
-    <section class="appointment-section" id="appointment">
-      <div class="appointment-inner">
-        <div>
-          <p class="section-kicker" data-animate>New York &middot; By appointment</p>
-          <h2 class="appointment-title" data-animate>Ready for a shade made around you?</h2>
-        </div>
-        <a class="appointment-phone" href={phoneHref} data-animate aria-label={`Call Estela Schmidt at ${phoneDisplay}`}>
-          <span>Call</span>
-          {phoneDisplay}
-        </a>
-      </div>
-    </section>
+    <BookingSection />
   </main>
 
   <footer class="site-footer">
     <p>&copy; {new Date().getFullYear()} Beauty Blend Lab. NY Licensed Esthetician Estela Schmidt.</p>
-    <a href={phoneHref}>{phoneDisplay}</a>
+    <div class="footer-links">
+      <a href={bookingConfig.section} data-booking-placement="footer">Book an appointment <span aria-hidden="true">↗</span></a>
+      <a href={phoneHref}>{phoneDisplay}</a>
+    </div>
   </footer>
 
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />

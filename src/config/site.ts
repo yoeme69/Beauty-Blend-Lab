@@ -23,5 +23,5 @@ export const siteConfig = {
   },
   logo: "/brand/beauty-blend-lab-logo.png",
   // Update only when the page content changes, not on every build.
-  lastModified: "2026-10-16"
+  lastModified: "2026-10-30"
 } as const;

@@ -47,6 +47,8 @@ const href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     transform: translateY(-2px);
   }
 
+  .whatsapp-button[hidden] { display: none; }
+
   .whatsapp-button:focus-visible {
     outline: 3px solid var(--color-wine);
     outline-offset: 4px;

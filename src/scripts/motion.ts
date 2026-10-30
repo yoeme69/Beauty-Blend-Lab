@@ -12,7 +12,7 @@ if (!prefersReducedMotion) {
 
   gsap.set(revealLines, { yPercent: 110 });
   gsap.set(revealItems, { autoAlpha: 0, y: 28 });
-  gsap.set(swatches, { scaleX: 0, transformOrigin: "left center" });
+  if (swatches.length) gsap.set(swatches, { scaleX: 0, transformOrigin: "left center" });
 
   gsap
     .timeline({ defaults: { ease: "power3.out" } })
