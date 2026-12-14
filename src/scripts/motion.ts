@@ -6,6 +6,19 @@ gsap.registerPlugin(ScrollTrigger);
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (!prefersReducedMotion) {
+  // ScrollTrigger's first refresh can interrupt the browser's smooth scroll
+  // to a section linked from another page. Keep later in-page clicks smooth.
+  const { hash } = window.location;
+  const destination = hash && document.getElementById(hash.slice(1));
+  const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  if (destination && destination.matches("main section") && navigation?.type === "navigate") {
+    window.addEventListener("load", () => {
+      requestAnimationFrame(() => {
+        if (window.location.hash === hash) destination.scrollIntoView({ behavior: "instant" });
+      });
+    }, { once: true });
+  }
+
   const revealLines = gsap.utils.toArray<HTMLElement>("[data-reveal-line]");
   const revealItems = gsap.utils.toArray<HTMLElement>("[data-animate]");
   const swatches = gsap.utils.toArray<HTMLElement>("[data-swatch-row] span");

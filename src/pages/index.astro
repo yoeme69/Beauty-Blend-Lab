@@ -5,15 +5,12 @@ import StudioSection from "../components/StudioSection.astro";
 import HeroSection from "../components/HeroSection.astro";
 import MeetEstela from "../components/MeetEstela.astro";
 import BookingSection from "../components/BookingSection.astro";
-import logoImage from "../assets/beauty-blend-lab-logo-web.png";
 import lipstickImage from "../assets/campaign/signature-lip-color.png";
 import foundationImage from "../assets/campaign/foundation-shade-match.png";
 import pigmentsImage from "../assets/estela/pigment-bottles-retouched.png";
 import { siteConfig } from "../config/site";
 import { bookingConfig } from "../config/booking";
 
-const phoneDisplay = "(845) 670-8740";
-const phoneHref = "tel:+18456708740";
 const { title, description } = siteConfig;
 
 const services = [
@@ -134,25 +131,6 @@ const schema = {
 ---
 
 <BaseLayout title={title} description={description} socialTitle={siteConfig.socialTitle}>
-  <header class="site-header" aria-label="Primary navigation">
-    <a class="brand-mark" href="/" aria-label="Beauty Blend Lab home">
-      <Image src={logoImage} alt="" class="brand-logo-img" loading="eager" decoding="async" />
-      <span>
-        <strong>Beauty Blend Lab</strong>
-        <small>Blend your Beauty Today</small>
-      </span>
-    </a>
-    <nav class="nav-links" aria-label="Site navigation">
-      <a href="#services">Services</a>
-      <a href="#studio">The Studio</a>
-      <a href="#formula">Formula</a>
-      <a href={bookingConfig.section}>Book an appointment</a>
-    </nav>
-    <a class="header-booking" href={bookingConfig.section} data-booking-placement="header">
-      Book now <span aria-hidden="true">↗</span>
-    </a>
-  </header>
-
   <main id="main">
     <HeroSection />
 
@@ -224,14 +202,6 @@ const schema = {
 
     <BookingSection />
   </main>
-
-  <footer class="site-footer">
-    <p>&copy; {new Date().getFullYear()} Beauty Blend Lab. NY Licensed Esthetician Estela Schmidt.</p>
-    <div class="footer-links">
-      <a href={bookingConfig.section} data-booking-placement="footer">Book an appointment <span aria-hidden="true">↗</span></a>
-      <a href={phoneHref}>{phoneDisplay}</a>
-    </div>
-  </footer>
 
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
   <script>

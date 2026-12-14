@@ -25,6 +25,19 @@ On Windows PowerShell, run `npm.cmd run dev` from the project folder. Open
 `http://127.0.0.1:4321/`; Astro reloads the page when files change. Stop the server
 with `Ctrl+C`.
 
+## Navigation and guides
+
+`SiteHeader.astro` links to the home sections and `/about-me/`. The two
+foundation guides appear under **Guides** on desktop and directly in the
+mobile menu. Each guide has its own static URL, `/custom-blend/` or
+`/foundation-ingredients/`.
+
+`src/config/guides.ts` supplies the guide pages, menu labels and sitemap paths.
+Keep the original PDFs in `public/guides/`. Each page offers a new-tab link
+and a download link to the same file. The biography lives in
+`src/pages/about-me.astro`. Booking links from all three pages return to
+`/#appointment` on the home page.
+
 ## Studio material and contact
 
 The shared layout includes a WhatsApp contact button for `+1 (845) 670-8740`.
@@ -85,9 +98,10 @@ modification date. The sitemap and robots.txt are generated as static files from
 that configuration. Update `lastModified` only after substantive page changes.
 
 The business provides a local, appointment-based service in New York State.
-At the owner's request, public copy and Organization/Service `areaServed` markup
-use only New York; no city, street address, coordinates or statewide travel service
-are implied. Keep that geographic scope consistent in future SEO edits.
+The home page and Organization/Service `areaServed` markup use only New York.
+Estela's biography mentions her education, career and the Hudson Valley.
+Keep the service area at state level in metadata and avoid implying a street
+address or statewide travel service.
 
 The shared layout renders canonical, Open Graph and Twitter card tags in the
 initial HTML. The home page includes linked Organization, Person, WebSite,

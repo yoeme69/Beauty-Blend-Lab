@@ -1,0 +1,158 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { bookingConfig } from "../config/booking";
+import { siteConfig } from "../config/site";
+
+interface Props {
+  title: string;
+  description: string;
+  profile?: boolean;
+}
+
+const { title, description, profile } = Astro.props;
+---
+
+<BaseLayout title={`${title} | ${siteConfig.name}`} description={description}>
+  <main id="main">
+    <article class:list={["feature", { profile }]}>
+      <div class="feature-inner">
+        <div class="feature-heading">
+          <p class="section-kicker"><slot name="kicker" /></p>
+          <h1><slot name="heading" /></h1>
+        </div>
+        <div class="feature-copy">
+          <slot />
+        </div>
+        <div class="feature-photo">
+          <slot name="photo" />
+        </div>
+      </div>
+    </article>
+    <section class="consultation" aria-labelledby="consultation-title">
+      <div class="consultation-inner">
+        <div class="swatches" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h2 id="consultation-title">Ready to find your shade?</h2>
+        <a href={"/" + bookingConfig.section} data-booking-placement="consultation">
+          Book a consultation <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .feature {
+    padding: calc(var(--header-height) + clamp(3rem, 5vw, 5rem)) max(1.25rem, 5vw) clamp(3rem, 5vw, 5rem);
+    background: radial-gradient(ellipse at 88% 38%, #e9c4b7, transparent 55%), #fbf2eb;
+  }
+  .feature-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    grid-template-areas: "heading photo" "copy photo";
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    max-width: 1160px;
+    margin: auto;
+  }
+  .feature-heading { grid-area: heading; align-self: end; }
+  .section-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+  .section-kicker::before { content: ""; height: 1px; width: 2.5rem; background: var(--color-rose); }
+  h1 {
+    margin: 1.25rem 0 0;
+    font: 600 clamp(2.5rem, 4.85vw, 4.15rem) / 1.01 "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.04em;
+    color: var(--color-wine);
+    text-wrap: balance;
+  }
+  h1 :global(em) { display: block; font-weight: 500; color: #a84459; }
+  .feature-copy {
+    grid-area: copy;
+    margin-top: 1.65rem;
+    max-width: 31rem;
+    line-height: 1.8;
+    color: var(--color-muted);
+  }
+  .feature-photo { grid-area: photo; align-self: center; }
+  .feature-photo :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 48% 48% 5px 5px;
+  }
+  .profile { background: radial-gradient(ellipse at 10% 38%, #e9c4b7, transparent 55%), #fbf2eb; }
+  .profile .feature-inner {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    grid-template-areas: "photo heading" "photo copy";
+    max-width: 1080px;
+    column-gap: clamp(3rem, 7vw, 6.5rem);
+  }
+  .profile .feature-photo { align-self: start; }
+  @media (min-width: 721px) {
+    .profile { padding-right: max(5vw, var(--contact-clearance)); }
+  }
+  @media (min-width: 721px) and (min-height: 700px) {
+    .profile .feature-photo { position: sticky; top: calc(var(--header-height) + 1.5rem); }
+  }
+  .profile .feature-photo :global(img) { aspect-ratio: 0.74; object-position: 50% 12%; }
+  .profile .feature-copy { max-width: none; }
+  .profile .feature-copy :global(p + p) { margin-top: 1.1rem; }
+  .consultation {
+    padding: 2.8rem max(1.25rem, 5vw);
+    background: #fffcf8;
+    border-top: 1px solid #e6cfc6;
+  }
+  .consultation-inner { display: flex; justify-content: center; align-items: center; gap: 1.4rem; }
+  .swatches { display: flex; padding-left: 0.45rem; }
+  .swatches i { width: 2rem; height: 2rem; margin-left: -0.45rem; border: 2px solid #fffcf8; border-radius: 50%; background: #a43e51; }
+  .swatches i:nth-child(2) { background: #ce8774; }
+  .swatches i:nth-child(3) { background: #dbb292; }
+  h2 { font: 500 clamp(1.9rem, 3.2vw, 2.7rem) / 1.1 "Cormorant Garamond", Georgia, serif; color: var(--color-wine); letter-spacing: -0.02em; }
+  .consultation a {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: 4vw;
+    min-height: 2.75rem;
+    border-bottom: 1px solid #b99a95;
+    color: var(--color-berry);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .consultation a span { font-size: 1.2rem; }
+  .consultation a:hover { color: var(--color-wine); border-color: currentColor; }
+  .consultation a:focus-visible { outline: 3px solid var(--color-berry); outline-offset: 4px; }
+  @media (max-width: 1020px) {
+    .feature-inner { column-gap: 2rem; }
+    .feature-copy { font-size: 0.94rem; }
+    .feature-photo :global(img) { aspect-ratio: 0.83; }
+    .consultation-inner { gap: 1rem; }
+    .consultation a { font-size: 0.8rem; }
+  }
+  @media (max-width: 720px) {
+    .feature { padding-block: calc(var(--header-height) + 2.2rem) 2.5rem; }
+    .feature-inner, .profile .feature-inner { grid-template-columns: 1fr; max-width: 30rem; }
+    .feature-inner { grid-template-areas: "heading" "copy" "photo"; }
+    .profile .feature-inner { grid-template-areas: "heading" "photo" "copy"; }
+    .section-kicker { font-size: 0.64rem; }
+    h1 { margin-top: 1rem; font-size: clamp(1.875rem, 9.5vw, 3.3rem); }
+    .feature-copy { margin-top: 1.25rem; line-height: 1.75; }
+    .feature-photo { margin-top: 2rem; }
+    .feature-photo :global(img) { aspect-ratio: 1.28; }
+    .profile .feature-photo { width: min(73%, 17rem); margin: 1.5rem auto 0; }
+    .profile .feature-photo :global(img) { aspect-ratio: 0.88; }
+    .profile h1 { font-size: clamp(2.6rem, 11vw, 3.5rem); }
+    .consultation { padding-block: 2.3rem; }
+    .consultation-inner { flex-direction: column; text-align: center; gap: 0.7rem; }
+    .consultation a { margin: 0; }
+  }
+  @media (max-width: 350px) {
+    h2 { font-size: 1.7rem; }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import InfoLayout from "../layouts/InfoLayout.astro";
+import portrait from "../assets/estela/estela-portrait-source.jpg";
+---
+
+<InfoLayout
+  title="About Me — Estela Schmidt"
+  description="Meet Estela Schmidt, founder of Beauty Blend Lab and a New York licensed esthetician with over a decade of experience blending custom foundations."
+  profile
+>
+  <Fragment slot="kicker">About Me</Fragment>
+  <Fragment slot="heading">Hi, I’m <em>Estela Schmidt.</em></Fragment>
+  <figure slot="photo">
+    <Image
+      src={portrait} alt="Estela Schmidt holding a lipstick at her blending table"
+      widths={[288, 478]} sizes="(max-width: 720px) 272px, 390px"
+      loading="eager" fetchpriority="high" decoding="async" quality={90}
+    />
+    <figcaption>Founder &amp; NY Licensed Esthetician</figcaption>
+  </figure>
+
+  <p>
+    As a Latina, I know how hard it can be to find a foundation that matches your skin tone.
+    For years, I’d look through the shades on store shelves and come up short. I wanted a match
+    that also gave me options for hydration, sun protection and the changing needs of my skin.
+  </p>
+  <p>
+    About 12 years ago, I discovered a 100% mineral-based foundation that could be blended
+    just for me. I started as a customer. Soon I was mixing shades for friends and family.
+  </p>
+  <p>
+    I graduated from the New York School of Esthetics in White Plains and earned my
+    esthetician license in October 2014. I practiced part time while working as a tax
+    preparer and certified bookkeeper in Westchester County. In 2025, I made esthetics
+    my full-time career.
+  </p>
+  <p>
+    I’ve trained with the manufacturer and leading custom cosmetics specialists across
+    the country. For more than a decade, I’ve blended liquid and powder foundations for
+    clients in Westchester County and New York City.
+  </p>
+  <p>
+    Now I’m bringing that same one-to-one experience to the Hudson Valley. I’d love to
+    help you find your foundation match and, if you’d like, blend a lipstick or gloss to go with it.
+  </p>
+</InfoLayout>
+
+<style>
+  figcaption {
+    margin-top: 1.15rem;
+    color: var(--color-muted);
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+</style>
